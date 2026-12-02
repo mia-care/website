@@ -124,7 +124,7 @@ for (const file of htmlFiles) {
       href.startsWith("#") ||
       href.startsWith("mailto:") ||
       href.startsWith("tel:") ||
-      href.startsWith("javascript:")
+      /^(javascript|data|vbscript):/i.test(href)
     ) {
       return;
     }

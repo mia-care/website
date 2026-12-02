@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import type { Job } from "@/components/sections/careers/JobAccordion";
+import { toUrlSlug } from "./slug";
 
 export type Locale = "en" | "it";
 
@@ -51,7 +52,7 @@ export function getAllJobs(locale: Locale = "en"): Job[] {
       const { role, sections } = parseJobBody(content);
 
       return {
-        slug: filename.replace(/\.md$/, ""),
+        slug: toUrlSlug(filename.replace(/\.md$/, ""), path.join(dir, filename)),
         title: fm.title ?? "",
         type: fm.type ?? "",
         location: fm.location ?? "",

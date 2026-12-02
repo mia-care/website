@@ -6,6 +6,7 @@ import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
 import { assetPath } from "./asset";
+import { isValidSlug, toUrlSlug } from "./slug";
 
 const HTML_ENTITIES: Record<string, string> = {
   "&amp;": "&",
@@ -94,7 +95,7 @@ export function getAllPostSlugs(locale: Locale = "en"): string[] {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
-    .map((f) => f.replace(/\.md$/, ""));
+    .map((f) => toUrlSlug(f.replace(/\.md$/, ""), path.join(dir, f)));
 }
 
 export function getAllPosts(locale: Locale = "en"): PostMeta[] {
@@ -105,6 +106,7 @@ export function getAllPosts(locale: Locale = "en"): PostMeta[] {
 }
 
 export function getPostMeta(slug: string, locale: Locale = "en"): PostMeta | null {
+  if (!isValidSlug(slug)) return null;
   const fullPath = path.join(contentDir(locale), `${slug}.md`);
   if (!fs.existsSync(fullPath)) return null;
   const raw = fs.readFileSync(fullPath, "utf8");
@@ -112,7 +114,7 @@ export function getPostMeta(slug: string, locale: Locale = "en"): PostMeta | nul
   const stats = readingTime(content);
   return {
     title: decodeEntities(data.title ?? ""),
-    slug: data.slug ?? slug,
+    slug: toUrlSlug(data.slug ?? slug, fullPath),
     description: decodeEntities(data.description ?? ""),
     seoTitle: data.seoTitle ? decodeEntities(data.seoTitle) : undefined,
     date: data.date ?? "",
@@ -128,6 +130,7 @@ export function getPostMeta(slug: string, locale: Locale = "en"): PostMeta | nul
 }
 
 export async function getPost(slug: string, locale: Locale = "en"): Promise<Post | null> {
+  if (!isValidSlug(slug)) return null;
   const fullPath = path.join(contentDir(locale), `${slug}.md`);
   if (!fs.existsSync(fullPath)) return null;
   const raw = fs.readFileSync(fullPath, "utf8");
@@ -148,7 +151,7 @@ export async function getPost(slug: string, locale: Locale = "en"): Promise<Post
 
   return {
     title: decodeEntities(data.title ?? ""),
-    slug: data.slug ?? slug,
+    slug: toUrlSlug(data.slug ?? slug, fullPath),
     description: decodeEntities(data.description ?? ""),
     seoTitle: data.seoTitle ? decodeEntities(data.seoTitle) : undefined,
     date: data.date ?? "",

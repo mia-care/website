@@ -925,6 +925,8 @@
 
   // Edit-mode protocol
   window.addEventListener('message', (e) => {
+    // Only the page embedding this animation may toggle edit mode.
+    if (e.source !== window.parent || e.source === window) return;
     const data = e.data || {};
     if (data.type === '__activate_edit_mode')   tweaksEl.classList.add('open');
     if (data.type === '__deactivate_edit_mode') tweaksEl.classList.remove('open');
