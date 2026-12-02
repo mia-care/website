@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
+import { isValidSlug, toUrlSlug } from "./slug";
 
 export type Locale = "en" | "it";
 
@@ -61,13 +62,15 @@ function getAllSlugs(locale: Locale = "en"): string[] {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((name) => name !== "README.md" && fs.statSync(path.join(dir, name)).isDirectory());
+    .filter((name) => name !== "README.md" && fs.statSync(path.join(dir, name)).isDirectory())
+    .map((name) => toUrlSlug(name, path.join(dir, name)));
 }
 
 function readIndexFrontmatter(
   slug: string,
   locale: Locale = "en",
 ): { data: Record<string, unknown> } | null {
+  if (!isValidSlug(slug)) return null;
   const indexPath = path.join(resourcesDir(locale), slug, "index.md");
   if (!fs.existsSync(indexPath)) return null;
   const raw = fs.readFileSync(indexPath, "utf8");
@@ -109,6 +112,7 @@ export async function getResourcePage(
   slug: string,
   locale: Locale = "en",
 ): Promise<ResourcePage | null> {
+  if (!isValidSlug(slug)) return null;
   const indexPath = path.join(resourcesDir(locale), slug, "index.md");
   if (!fs.existsSync(indexPath)) return null;
 
@@ -143,6 +147,7 @@ export async function getThankYouPage(
   slug: string,
   locale: Locale = "en",
 ): Promise<ThankYouPage | null> {
+  if (!isValidSlug(slug)) return null;
   const tyPath = path.join(resourcesDir(locale), slug, "thank-you.md");
   if (!fs.existsSync(tyPath)) return null;
 

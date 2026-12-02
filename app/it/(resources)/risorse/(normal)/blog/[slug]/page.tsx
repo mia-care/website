@@ -133,10 +133,7 @@ export default async function BlogPostPageIt({ params }: { params: Promise<{ slu
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd schema={jsonLd} />
       <JsonLd schema={breadcrumbSchema} />
       {faqSchema && <JsonLd schema={faqSchema} />}
       {howToSchema && <JsonLd schema={howToSchema} />}

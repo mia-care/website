@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkHtml from "remark-html";
+import { isValidSlug, toUrlSlug } from "./slug";
 
 export type Locale = "en" | "it";
 
@@ -36,7 +37,10 @@ export type SuccessCasePage = SuccessCaseMeta & {
 function getAllSlugs(locale: Locale = "en"): string[] {
   const dir = successCasesDir(locale);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isDirectory());
+  return fs
+    .readdirSync(dir)
+    .filter((name) => fs.statSync(path.join(dir, name)).isDirectory())
+    .map((name) => toUrlSlug(name, path.join(dir, name)));
 }
 
 export function getAllSuccessCases(locale: Locale = "en"): SuccessCaseMeta[] {
@@ -47,6 +51,7 @@ export function getAllSuccessCases(locale: Locale = "en"): SuccessCaseMeta[] {
 }
 
 export function getSuccessCaseMeta(slug: string, locale: Locale = "en"): SuccessCaseMeta | null {
+  if (!isValidSlug(slug)) return null;
   const indexPath = path.join(successCasesDir(locale), slug, "index.md");
   if (!fs.existsSync(indexPath)) return null;
 
@@ -75,6 +80,7 @@ export async function getSuccessCasePage(
   slug: string,
   locale: Locale = "en",
 ): Promise<SuccessCasePage | null> {
+  if (!isValidSlug(slug)) return null;
   const indexPath = path.join(successCasesDir(locale), slug, "index.md");
   if (!fs.existsSync(indexPath)) return null;
 
