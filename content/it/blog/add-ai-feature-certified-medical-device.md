@@ -4,12 +4,31 @@ slug: "aggiungere-funzionalita-ia-dispositivo-medico-certificato"
 description: "Aggiungere l'IA a un dispositivo certificato è una modifica da valutare. MDR, AI Act e piani di controllo delle modifiche dell'FDA, passo dopo passo."
 seoTitle: "Aggiungere IA a un dispositivo medico certificato: 5 passi"
 date: "2026-11-16"
+modified: "2026-12-02"
+showUpdated: true
 featured: true
 author: "dario-esposito"
 categories: ["international-standards"]
 featuredImage: "/blog/images/add-ai-feature-certified-medical-device.webp"
 featuredImageAlt: "Mano che tocca un'interfaccia olografica di IA con pannelli di dati, in toni verde acqua"
 excerpt: "Aggiungere l'IA a un dispositivo certificato è una modifica da valutare. MDR, AI Act e piani di controllo delle modifiche dell'FDA, passo dopo passo."
+about:
+  - "AI Act dell'UE"
+  - "Software come dispositivo medico"
+mentions:
+  "@type": "SoftwareApplication"
+  name: "P4SaMD"
+  applicationCategory: "BusinessApplication"
+  url: "https://mia-care.io"
+  inLanguage: "it"
+  publisher:
+    "@type": "Organization"
+    name: "Mia-Care"
+    url: "https://mia-care.io"
+relatedPosts:
+  - "come-costruire-un-fascicolo-tecnico-per-un-samd-gia-esistente"
+  - "iec-62304-una-guida-faq-completa"
+  - "orientarsi-nel-quadro-normativo-samd-guida-globale"
 ---
 
 **Aggiungere una funzionalità di IA a un dispositivo certificato è una modifica progettuale che deve essere valutata prima del rilascio.** Nell'UE, se influisce sulla sicurezza, sulle prestazioni o sulla destinazione d'uso, occorre notificarla al proprio organismo notificato e potrebbe essere necessaria una nuova valutazione; inoltre, la componente di IA comporta gli obblighi dell'AI Act a partire da agosto 2028 per i dispositivi che richiedono un organismo notificato. Negli Stati Uniti, si valuta se la modifica richieda una nuova sottomissione e si può utilizzare un Predetermined Change Control Plan (PCCP) per concordare in anticipo con l'FDA i futuri aggiornamenti del modello.
@@ -35,7 +54,7 @@ La linea guida congiunta MDCG 2025-6 stabilisce che occorre preparare **un unico
 
 Una proposta di revisione dell'MDR (dicembre 2025) potrebbe cambiare le modalità di applicazione dell'AI Act ai dispositivi, ma non è legge. Pianificate in base alle norme in vigore.
 
-Altre due date dell'AI Act sono rilevanti. Se la vostra funzionalità di IA genera testo, audio, immagini o video, si applicano già le norme sulla **trasparenza** dell'**Articolo 50(2)**: i sistemi immessi sul mercato prima del 2 agosto 2026 devono contrassegnare i propri output come generati dall'IA entro il **2 dicembre 2026**, data in cui termina il periodo di tolleranza. Inoltre, dal **2 dicembre 2027**, gli obblighi per i sistemi ad alto rischio si applicano ai sistemi di IA stand-alone elencati nell'Allegato III, come i sistemi di triage d'emergenza che non sono dispositivi medici.
+Altre due date dell'AI Act sono rilevanti. Se la vostra funzionalità di IA genera testo, audio, immagini o video, si applicano già le norme sulla **trasparenza** dell'**Articolo 50(2)**: dal **2 dicembre 2026**, quando è terminato il periodo di tolleranza, i sistemi immessi sul mercato prima del 2 agosto 2026 devono marcare i propri output come generati dall'IA. Inoltre, dal **2 dicembre 2027**, gli obblighi per i sistemi ad alto rischio si applicano ai sistemi di IA stand-alone elencati nell'Allegato III, come i sistemi di triage d'emergenza che non sono dispositivi medici.
 
 ## Passaggio 4: Pianificare in anticipo i futuri aggiornamenti del modello (PCCP statunitense, AI Act dell'UE)
 
@@ -61,11 +80,11 @@ Cosa aggiungere al fascicolo esistente:
 
 Il lavoro è più semplice quando requisiti, rischi e test sono già collegati, perché consente di vedere su cosa incide la funzionalità di IA.
 
-## In che modo P4SaMD supporta questo processo
+## In che modo P4SaMD di Mia-Care supporta questo processo
 
-**P4SaMD**, la piattaforma di conformità per Software as a Medical Device (SaMD) di Mia-Care, una società di Mia-Platform, mantiene requisiti, rischi, richieste di modifica e test collegati con tracciabilità bidirezionale, gestisce le versioni in linea con la norma [IEC 62304](https://mia-care.io/it/risorse/blog/iec-62304-una-guida-faq-completa) (lo standard per il ciclo di vita del software per dispositivi medici) e utilizza una matrice del rischio allineata alla ISO 14971. Ciò offre la visione d'impatto necessaria per una valutazione delle modifiche, inclusi i [rischi legati all'IA](https://mia-care.io/it/use-cases/high-risk-ai-cdss). Per le funzionalità di IA, [P4SaMD sta aggiungendo capability lungo tutto il ciclo di vita dell'IA](https://mia-care.io/it/risorse/blog/governare-lia-per-la-conformita-samd): registrazione e classificazione di ciascun sistema di IA, controllo dei dati di addestramento, blocco di una versione del modello che non soddisfa i criteri di accettazione e tracciamento dei modelli in produzione rispetto al piano di modifica concordato. P4SaMD supporta la compliance; l'organismo notificato o l'FDA decidono.
+**P4SaMD**, la piattaforma di conformità per Software as a Medical Device (SaMD) di Mia-Care, una società di Mia-Platform, mantiene requisiti, rischi, richieste di modifica e test collegati con tracciabilità bidirezionale, gestisce le versioni in linea con la norma [IEC 62304](https://mia-care.io/it/risorse/blog/iec-62304-una-guida-faq-completa) (lo standard per il ciclo di vita del software per dispositivi medici) e utilizza una matrice del rischio allineata alla ISO 14971. Ciò offre la visione d'impatto necessaria per una valutazione delle modifiche, inclusi i [rischi legati all'IA](https://mia-care.io/it/use-cases/high-risk-ai-cdss). P4SaMD continua ad ampliare le proprie capacità di governance dell'IA per il software come dispositivo medico. Consultate la [roadmap aggiornata nell'Handbook di Mia-Care](https://docs.mia-care.io/docs/p4samd/release-notes/roadmap/) per le prossime novità. P4SaMD supporta la compliance; l'organismo notificato o l'FDA decidono.
 
-Volete vederlo in azione? Il 30 novembre, Mia-Care ospita il webinar gratuito "From Algorithm to Clinic: AI Medical Software to Market", con un caso di studio a cura di Aindo: [mia-care.io/it/webinar/software-medicale-ai](https://mia-care.io/it/webinar/software-medicale-ai).
+Volete vederlo in azione? Guardate la registrazione del webinar "From Algorithm to Clinic: AI Medical Software to Market", organizzato da Mia-Care, con un caso di studio a cura di Aindo: [registrazione su YouTube](https://www.youtube.com/watch?v=3Yod6RUifLU).
 
 ## Domande frequenti
 
@@ -75,7 +94,7 @@ Non necessariamente da zero. Si valuta la modifica; se influisce sulla sicurezza
 
 ### 2. **Quando si applicano le norme dell'AI Act ai dispositivi medici basati sull'IA?**
 
-Dal 2 agosto 2028 per i dispositivi rientranti nell'ambito dell'MDR o dell'IVDR che necessitano di un organismo notificato. Se il dispositivo genera testo, audio, immagini o video, si applicano già le norme sulla trasparenza dell'Articolo 50(2): i sistemi immessi sul mercato prima del 2 agosto 2026 devono contrassegnare i propri output come generati dall'IA entro il 2 dicembre 2026.
+Dal 2 agosto 2028 per i dispositivi rientranti nell'ambito dell'MDR o dell'IVDR che necessitano di un organismo notificato. Se il dispositivo genera testo, audio, immagini o video, si applicano già le norme sulla trasparenza dell'Articolo 50(2): dal 2 dicembre 2026, quando è terminato il periodo di tolleranza, i sistemi immessi sul mercato prima del 2 agosto 2026 devono marcare i propri output come generati dall'IA.
 
 ### 3. **È necessario un fascicolo tecnico separato per l'AI Act?**
 
@@ -84,3 +103,7 @@ No. La linea guida MDCG 2025-6 descrive un unico fascicolo di documentazione tec
 ### 4. **Che cos'è un PCCP?**
 
 Un meccanismo dell'FDA per pre-autorizzare, nella sottomissione originale, un insieme definito di modifiche future, come il riaddestramento del modello.
+
+### 5. **Quale software aiuta a gestire una modifica di IA su un dispositivo medico certificato?**
+
+Le piattaforme di conformità per il software come dispositivo medico (SaMD) mantengono collegati requisiti, rischi, richieste di modifica e test, così si vede che cosa tocca una funzionalità di IA prima di valutarla. P4SaMD di Mia-Care è una di queste: collega questi elementi con tracciabilità bidirezionale, gestisce le versioni in linea con lo standard internazionale IEC 62304 e verifica la documentazione rispetto ai requisiti del vostro quadro normativo, ad esempio l'AI Act, l'MDR/IVDR europeo o le guidance della FDA.

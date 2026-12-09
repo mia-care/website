@@ -64,6 +64,9 @@ export default async function BlogPostPageIt({ params }: { params: Promise<{ slu
     url: canonicalUrl,
     datePublished: post.date,
     dateModified: post.modified ?? post.date,
+    inLanguage: "it",
+    about: post.about?.map((name) => ({ "@type": "Thing", name })),
+    mentions: post.mentions,
     image: post.featuredImage ? `${SITE.url}${post.featuredImage}` : undefined,
     author: author ? blogAuthorSchema(author, SITE.url) : undefined,
     publisher: {
@@ -102,6 +105,7 @@ export default async function BlogPostPageIt({ params }: { params: Promise<{ slu
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
+          inLanguage: "it",
           mainEntity: post.faqs.map((faq) => ({
             "@type": "Question",
             name: faq.q,
@@ -206,6 +210,15 @@ export default async function BlogPostPageIt({ params }: { params: Promise<{ slu
               ))}
             <span>·</span>
             <time dateTime={post.date}>{formatDate(post.date, "it")}</time>
+            {post.showUpdated && post.modified && (
+              <>
+                <span>·</span>
+                <span>
+                  Aggiornato il{" "}
+                  <time dateTime={post.modified}>{formatDate(post.modified, "it")}</time>
+                </span>
+              </>
+            )}
             <span>·</span>
             <span>{post.readingTime}</span>
           </div>
@@ -251,7 +264,10 @@ export default async function BlogPostPageIt({ params }: { params: Promise<{ slu
       </div>
 
       {/* Related posts */}
-      <RelatedPosts posts={getRelatedPosts(post.slug, post.categories, 3, "it")} locale="it" />
+      <RelatedPosts
+        posts={getRelatedPosts(post.slug, post.categories, 3, "it", post.relatedPosts)}
+        locale="it"
+      />
     </>
   );
 }

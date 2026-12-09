@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   if (!post) notFound();
 
   const author = getAuthorBySlug(post.author);
-  const related = getRelatedPosts(post.slug, post.categories);
+  const related = getRelatedPosts(post.slug, post.categories, 3, "en", post.relatedPosts);
   const canonicalUrl = `${SITE.url}/resources/blog/${post.slug}`;
 
   const jsonLd = {
@@ -65,6 +65,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     url: canonicalUrl,
     datePublished: post.date,
     dateModified: post.modified ?? post.date,
+    about: post.about?.map((name) => ({ "@type": "Thing", name })),
+    mentions: post.mentions,
     image: post.featuredImage ? `${SITE.url}${post.featuredImage}` : undefined,
     author: author ? blogAuthorSchema(author, SITE.url) : undefined,
     publisher: {
@@ -207,6 +209,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               ))}
             <span>·</span>
             <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.showUpdated && post.modified && (
+              <>
+                <span>·</span>
+                <span>
+                  Updated <time dateTime={post.modified}>{formatDate(post.modified)}</time>
+                </span>
+              </>
+            )}
             <span>·</span>
             <span>{post.readingTime}</span>
           </div>

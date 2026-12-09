@@ -62,6 +62,13 @@ export type PostMeta = {
   seoTitle?: string;
   date: string;
   modified?: string;
+  // Opt-in: shows "Updated <modified>" next to the publication date.
+  showUpdated?: boolean;
+  // Extra BlogPosting structured data: `about` topic names and a `mentions` schema object.
+  about?: string[];
+  mentions?: Record<string, unknown>;
+  // Public slugs of the posts to show as related, in order, instead of the automatic pick.
+  relatedPosts?: string[];
   author: string;
   categories: string[];
   featuredImage: string;
@@ -119,6 +126,10 @@ export function getPostMeta(slug: string, locale: Locale = "en"): PostMeta | nul
     seoTitle: data.seoTitle ? decodeEntities(data.seoTitle) : undefined,
     date: data.date ?? "",
     modified: data.modified,
+    showUpdated: data.showUpdated === true,
+    about: Array.isArray(data.about) ? data.about : undefined,
+    mentions: data.mentions && typeof data.mentions === "object" ? data.mentions : undefined,
+    relatedPosts: Array.isArray(data.relatedPosts) ? data.relatedPosts : undefined,
     author: data.author ?? "mia-care",
     categories: data.categories ?? [],
     featuredImage: data.featuredImage ?? "",
@@ -156,6 +167,10 @@ export async function getPost(slug: string, locale: Locale = "en"): Promise<Post
     seoTitle: data.seoTitle ? decodeEntities(data.seoTitle) : undefined,
     date: data.date ?? "",
     modified: data.modified,
+    showUpdated: data.showUpdated === true,
+    about: Array.isArray(data.about) ? data.about : undefined,
+    mentions: data.mentions && typeof data.mentions === "object" ? data.mentions : undefined,
+    relatedPosts: Array.isArray(data.relatedPosts) ? data.relatedPosts : undefined,
     author: data.author ?? "mia-care",
     categories: data.categories ?? [],
     featuredImage: data.featuredImage ?? "",
@@ -175,8 +190,16 @@ export function getRelatedPosts(
   categories: string[],
   limit = 3,
   locale: Locale = "en",
+  pinned?: string[],
 ): PostMeta[] {
-  return getAllPosts(locale)
+  const all = getAllPosts(locale);
+  if (pinned?.length) {
+    const picked = pinned
+      .map((pinnedSlug) => all.find((p) => p.slug === pinnedSlug))
+      .filter((p): p is PostMeta => Boolean(p) && p?.slug !== slug);
+    if (picked.length > 0) return picked.slice(0, limit);
+  }
+  return all
     .filter((p) => p.slug !== slug && p.categories.some((c) => categories.includes(c)))
     .slice(0, limit);
 }
