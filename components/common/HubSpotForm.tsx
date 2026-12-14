@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/data/site";
 import { assetPath } from "@/lib/asset";
+import { hubspotFormFontCss } from "@/lib/hubspot-form-fonts";
 
 // Injected directly into the HubSpot iframe via cssRequired —
 // parent-page CSS cannot reach cross-origin iframes.
 const IFRAME_CSS = `
-  body { background: transparent; font-family: system-ui, sans-serif; }
+  body { background: transparent; }
   *, *::before, *::after { box-sizing: border-box; color: #f0f0f2 !important; }
   h1, h2, h3, h4, h5, h6 { color: #f0f0f2 !important; }
   p, span, div { color: #f0f0f2 !important; }
@@ -118,7 +119,7 @@ export function HubSpotForm({
           formId,
           region,
           target: `#${targetId}`,
-          cssRequired: IFRAME_CSS,
+          cssRequired: `${hubspotFormFontCss()}${IFRAME_CSS}`,
           ...(redirectTo
             ? { redirectUrl: `${window.location.origin}${assetPath(redirectTo)}` }
             : {}),
