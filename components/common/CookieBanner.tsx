@@ -130,7 +130,6 @@ export function CookieBanner({ locale = "en" }: { locale?: "en" | "it" }) {
   const [expanded, setExpanded] = useState(false);
   const [prefs, setPrefs] = useState<Preferences>({ performance: false, profiling: false });
   const containerRef = useRef<HTMLDivElement>(null);
-  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (visible) {
@@ -148,7 +147,6 @@ export function CookieBanner({ locale = "en" }: { locale?: "en" | "it" }) {
     }
 
     const open = () => {
-      openerRef.current = document.activeElement as HTMLElement | null;
       const current = getPrefsFromCookie();
       if (current) setPrefs(current);
       setExpanded(true);
@@ -158,32 +156,34 @@ export function CookieBanner({ locale = "en" }: { locale?: "en" | "it" }) {
     return () => window.removeEventListener(OPEN_COOKIE_PREFERENCES_EVENT, open);
   }, []);
 
+  // Order matters: store the choice, tell GTM, then reload. The cookie must
+  // already be saved when the page starts again.
   const save = (preferences: Preferences) => {
     const previous = getPrefsFromCookie();
     const parts: string[] = [];
     if (preferences.performance) parts.push("performance");
     if (preferences.profiling) parts.push("profiling");
     const value = parts.length > 0 ? parts.join(",") : "none";
+
+    // Expire every copy of the consent cookie (host, .host, parent domain) first,
+    // so an older value can never shadow the new one.
+    expireCookie(COOKIE_NAME);
     // biome-ignore lint/suspicious/noDocumentCookie: cookie store API unavailable in all target environments
     document.cookie = `${COOKIE_NAME}=${value}; Max-Age=31536000; Path=/; SameSite=Lax; Secure`;
-    setPrefs(preferences);
-    pushConsent(preferences);
-    setVisible(false);
-    setExpanded(false);
 
-    // Withdrawn consent: Consent Mode stops new tracking but leaves the cookies
-    // already written and the scripts already running, so remove the cookies and
-    // reload to start the page again with the new choice.
-    const revoked = (["performance", "profiling"] as const).filter(
-      (category) => previous?.[category] && !preferences[category],
-    );
-    if (revoked.length > 0) {
-      for (const category of revoked) removeTrackingCookies(category);
-      location.reload();
-      return;
+    pushConsent(preferences);
+
+    // Withdrawn categories: remove the first-party cookies their tags already wrote.
+    for (const category of ["performance", "profiling"] as const) {
+      if (previous?.[category] && !preferences[category]) removeTrackingCookies(category);
     }
-    openerRef.current?.focus();
-    openerRef.current = null;
+
+    // Consent Mode stops Google Analytics, but HubSpot and LinkedIn scripts already
+    // loaded keep running until the next page load. Reloading on every choice
+    // guarantees nothing loaded under the previous consent survives (same as
+    // mia-platform.eu).
+    setVisible(false);
+    window.location.reload();
   };
 
   if (!visible) return null;
