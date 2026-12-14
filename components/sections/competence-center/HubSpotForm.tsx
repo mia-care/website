@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { assetPath } from "@/lib/asset";
+import { hubspotFormFontCss } from "@/lib/hubspot-form-fonts";
 
 function FormSkeleton() {
   return (
@@ -72,6 +73,7 @@ export function HubSpotForm({
           portalId,
           formId,
           target: "#hs-form-container",
+          cssRequired: hubspotFormFontCss(),
           onFormReady: () => setIsLoading(false),
           onFormSubmitted: () => {
             if (redirectUrl) {
@@ -90,7 +92,7 @@ export function HubSpotForm({
 
     const script = document.createElement("script");
     script.id = scriptId;
-    script.src = "//js.hsforms.net/forms/embed/v2.js";
+    script.src = `//js-${region}.hsforms.net/forms/embed/v2.js`;
     script.async = true;
     script.onload = createForm;
     document.head.appendChild(script);
