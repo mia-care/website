@@ -208,7 +208,7 @@ export function Footer({ locale = "en" }: { locale?: "en" | "it" }) {
                 {link.label}
               </Link>
             ))}
-            <CookiePreferencesButton />
+            <CookiePreferencesButton locale={locale} />
           </div>
         </div>
       </div>

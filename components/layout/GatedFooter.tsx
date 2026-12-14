@@ -28,7 +28,7 @@ export function GatedFooter({ locale = "en" }: { locale?: "en" | "it" }) {
               {link.label}
             </Link>
           ))}
-          <CookiePreferencesButton />
+          <CookiePreferencesButton locale={locale} />
         </div>
       </div>
     </footer>

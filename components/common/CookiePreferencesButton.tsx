@@ -1,22 +1,21 @@
 "use client";
 
-const COOKIE_NAME = "mc-cookie-consent";
+import { OPEN_COOKIE_PREFERENCES_EVENT } from "./CookieBanner";
 
-export function CookiePreferencesButton() {
-  const handleClick = () => {
-    // biome-ignore lint/suspicious/noDocumentCookie: cookie store API unavailable in all target environments
-    document.cookie = `${COOKIE_NAME}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;
-    location.reload();
-  };
+const LABEL = {
+  en: "Cookie preferences",
+  it: "Preferenze cookie",
+};
 
+export function CookiePreferencesButton({ locale = "en" }: { locale?: "en" | "it" }) {
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES_EVENT))}
       className="text-xs transition-colors hover:text-text-primary"
       style={{ color: "var(--text-secondary)" }}
     >
-      Cookie preferences
+      {LABEL[locale]}
     </button>
   );
 }
